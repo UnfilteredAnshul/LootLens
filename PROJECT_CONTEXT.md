@@ -5,7 +5,9 @@
 A mobile-first PWA that busts retail marketing gimmicks (decoy pricing, shrinkflation,
 fake discounts, combo traps, flat-multiplier packs) and tells shoppers — in seconds — which
 pack actually gives them the best price per unit. Zero-dependency vanilla JS, no build step.
-Global audience with multi-currency support (58 currencies with searchable dropdown).
+Global audience with multi-currency support (52 currencies with searchable dropdown).
+Live at https://lootlens.antideploy.com — a tool home page (multi-pack compare by
+default) plus an SEO blog of short money-saving guides that funnel readers to the tool.
 
 ---
 
@@ -38,9 +40,19 @@ plain-language verdict on which tricks are being played on you.
 - **Standalone guide pages** — 4 SEO-optimized HTML pages (`guide-claim-check.html`,
   `guide-extra-free.html`, `guide-shrinkflation.html`, `guide-bundle-trap.html`) with HowTo
   schema, full content, and ad placements.
+- **Blog** — `blog/index.html` plus 7 short posts targeting money-saving search queries
+  (save on groceries without coupons, coupon codes that work, price-per-unit calculator,
+  spot fake discounts, extra-free vs % off, shrinkflation examples, bundle traps). Each
+  post ends in a CTA to the tool; posts carry ads (see Section 11). Blog bottom nav uses
+  real anchors (`/#compare`, `/#scan`, `/#learn`) with inline SVG icons.
 - **Privacy policy** — `privacy.html` with WebPage schema, indexable.
-- PWA install + offline shell, share sheet integration, local persistence (localStorage).
-- Multi-currency support — 58 currencies (USD, EUR, GBP, INR, JPY, CNY, KRW, BRL, MXN,
+- **Terms of Service** — `terms.html`, EU-oriented (GDPR rights, consumer rights under
+  Directive (EU) 2019/770, advertising disclosure, acceptable use, liability limits that
+  preserve mandatory EU consumer protections).
+- PWA install + offline shell, share sheet integration. Persistence is minimal by design:
+  only the chosen currency, last view, and seq counter are stored. Item values are never
+  persisted — compare fields always start empty; only "Try a trick" pre-fills them.
+- Multi-currency support — 52 currencies (USD, EUR, GBP, INR, JPY, CNY, KRW, BRL, MXN,
   AUD, CAD, SGD, AED, SAR, ZAR, NGN, EGP, THB, IDR, PHP, CHF, SEK, NOK, DKK, PLN, CZK,
   HUF, RON, TRY, RUB, CLP, COP, PEN, ARS, UYU, VND, MYR, TWD, HKD, NZD, PKR, BDT, ILS,
   KWD, QAR, OMR, BHD, JOD, GHS, KES, MAD, KZT).
@@ -68,7 +80,9 @@ step.** Rationale:
 ```
 LootLens/
 ├── index.html              # semantic shell: hero, scan tools, compare, learn, FAQ, JSON-LD
+├── terms.html              # terms of service (EU-oriented, indexable)
 ├── privacy.html            # privacy policy (indexable, WebPage schema)
+├── blog/                   # SEO blog: index + 7 money-saving guides (ads via blog-ads.js)
 ├── 404.html                # custom 404 with navigation
 ├── guide-claim-check.html  # standalone guide (HowTo schema)
 ├── guide-extra-free.html   # standalone guide (HowTo schema)
@@ -79,14 +93,16 @@ LootLens/
 ├── assets/
 │   ├── css/style.css       # design system + components + motion
 │   ├── js/engine.js        # PURE logic: units, ranking, all detectors (no DOM)
-│   ├── js/format.js        # multi-currency formatting (58 currencies + search metadata)
-│   ├── js/app.js           # state, rendering, events, animations, persistence
+│   ├── js/format.js        # multi-currency formatting (52 currencies + search metadata)
+│   ├── js/app.js           # state, rendering, events, animations (items not persisted)
+│   ├── js/blog-ads.js      # lazy ad loader for blog pages (IntersectionObserver, srcdoc)
 │   └── icons/              # favicon.svg, PWA PNGs, og.png
 ├── tests/engine.test.js    # node:test suite (~25 assertions)
 ├── sw.js                   # self-destructing service worker (clears stale caches)
 ├── site.webmanifest
 ├── robots.txt / sitemap.xml
-├── scripts/dev-server.mjs  # tiny static server for smoke-testing/deploy preview
+├── scripts/dev-server.mjs  # static server: canonical 301s (/blog→/blog/, /index.html→/), real 404.html body
+├── favicon.ico             # root favicon (browsers/Google request /favicon.ico)
 ├── AD_PLACEMENTS.md        # comprehensive ad placement documentation
 └── PROJECT_CONTEXT.md      # this file
 ```
@@ -128,13 +144,16 @@ isCharmEnding(price)
 ## 6. UX / Motion Guidelines
 
 - **Design theme:** Premium dark slate (#09090b) with vibrant teal accent (#06b6d4). Frosted glass
-  header and nav with `backdrop-filter: blur(20px)`. Gradient accents, glow shadows, and smooth
-  transitions throughout.
+  only on header and bottom nav (blur 24px). No glow effects, no gradient hero blobs,
+  flat surfaces with hairline borders; teal is reserved for primary actions and active states.
 - **Typography:** SF Pro Display / SF Pro Text system font stack. 26px bold brand name, 17px body,
   proper weight hierarchy (600 headings, 500 body, 400 muted).
-- **One-thumb reachability:** primary actions bottom-anchored; max content width 480px (640px desktop);
-  sticky glass bottom-nav with safe-area insets. Nav buttons include contextual subtitles
-  ("Multiple packs" under Compare, "Single product" under Scan) for instant clarity.
+- **One-thumb reachability:** primary actions bottom-anchored; max content width 640px;
+  sticky glass bottom-nav with safe-area insets. Four tabs, identical structure
+  (icon + label + caption): Compare/Multiple packs, Scan/Single pack, Learn/Retail tricks,
+  Blog/Save money. On blog pages the tabs are real anchors to `/#compare` etc.; on the home
+  page they are buttons. Home accepts both `?view=scan` and `#scan` deep links (URL wins
+  over stored view, including on first visit).
 - **Motion language:** 200–320ms, `cubic-bezier(0.16,1,0.3,1)`; staggered card entrances;
   bar-grow reveals; count-up savings; crown pop on winner; press-scale 0.97 feedback;
   haptics via `navigator.vibrate` where supported.
@@ -143,7 +162,10 @@ isCharmEnding(price)
 - **Performance:** zero external requests (except ad networks + Font Awesome CDN); fonts = system
   stack; reserved ad space (no CLS); service-worker cached shell → sub-second repeat loads.
 - **Currency selector:** Custom dropdown with search bar. Searches by code, name, country, and
-  aliases (e.g., "rupee" finds INR, PKR, BDT). 58 currencies grouped by region.
+  aliases (e.g., "rupee" finds INR, PKR, BDT). 52 currencies grouped by region.
+  Rows show a symbol chip + code + name, with a teal check on the saved currency.
+  The prompt shows only when no currency was ever saved (checked via localStorage,
+  not the in-memory default).
 
 ## 7. SEO Plan
 
@@ -153,7 +175,14 @@ isCharmEnding(price)
 - Structured data: `WebApplication` + `FAQPage` + `HowTo` + `BreadcrumbList` + `WebPage`
   with `SpeakableSpecification` for voice assistants.
 - 4 standalone guide pages with full crawlable content, HowTo schema, OG/Twitter cards.
-- `sitemap.xml` (6 URLs), `robots.txt`, PWA manifest, `theme-color`.
+- `sitemap.xml` (15 URLs: home, privacy, terms, 4 guides, blog index, 7 posts),
+  resubmitted to Google Search Console and Bing Webmaster after changes.
+  Verified in both (GSC siteOwner, Bing verified).
+- Indexing hygiene: server 301s `/index.html`→`/`, `/blog/index.html`→`/blog/`,
+  `/blog`→`/blog/`; fragment nav links (`/#scan`) avoid query-string duplicates;
+  root `/favicon.ico` served; `404.html` is intentionally `noindex`
+  (GSC "Excluded by noindex" for that URL is correct behaviour, not an error).
+- Analytics: Yandex Metrika counter (id 114986846) on home + all blog pages.
 - `llms.txt` and `llms-full.txt` for AI/LLM context.
 - OG/Twitter meta tags on all pages (og:image, og:locale, twitter:site, twitter:creator).
 - CWV-by-design: no render-blocking third parties (except ad scripts), deferred module JS.
@@ -161,7 +190,12 @@ isCharmEnding(price)
 ## 8. Dev Server & Deployment
 
 - **Dev server:** `npm run dev` — user runs from VS Code, never from agent.
-- **Deployment:** Auto-deploy to Antideploy on push to master via GitHub Actions.
+- **Deployment:** Push to `master` on GitHub, then deploy directly via the Antideploy API
+  (tar the project, POST `/api/v1/deploy?applicationId=...`, poll until succeeded).
+  Account token lives in `~/.antideploy/config.json` (never print it, never commit it) —
+  the GitHub Actions workflow exists but the direct API deploy is the one used.
+  Note: Antideploy builds on Fly.io builders, which intermittently time out
+  (`fly-builder-... did not start in time`); that is infrastructure, retry later.
 - **Antideploy:** Live at `https://lootlens.antideploy.com`. App ID: `a80f2a5a-d5d2-48d2-9ac8-799446bb56df`.
 - **GitHub accounts:** `UnfilteredAnshul` (Anshul), `shreyanotfound404` (Shreya), `buildwithsimran` (Simran).
 - **Important:** Never push code unless user explicitly says so.
@@ -177,7 +211,12 @@ isCharmEnding(price)
 
 ## 10. Roadmap
 
-v1.1 — barcode OCR (device camera), recent-scans history.
+v1.1 — barcode scanning (researched, not built): scanning is feasible (camera +
+`BarcodeDetector` where available, ZXing fallback; HTTPS already in place) and the
+Open Food Facts API returns name/brand/pack quantity by GTIN for free. But there is
+no free live price-by-barcode database (Open Prices is crowd-sourced and sparse;
+retailer APIs are closed), so scanning would only pre-fill name/qty/unit while the
+user still types the shelf price. Decision: deprioritize.
 v2 — crowdsourced pack database, price-history graphs per SKU, regional language UI.
 
 ---
@@ -193,7 +232,9 @@ v2 — crowdsourced pack database, price-history graphs per SKU, regional langua
 
 ### Ad Format Methods
 
-1. **Direct iframe injection** — ProfitableRateCPMNetwork top banner (`adTop`)
+1. **srcdoc iframe** — top banner (`adTop`) now uses the HighRevenueFormat unit below.
+   The old direct kukivjatz iframe framed the advertiser page, which browsers refuse
+   (`X-Frame-Options: sameorigin` on xm.com); never frame advertiser sites directly
 2. **Script injection** — ProfitableRateCPMNetwork native widget (`container-9020c1d3adc61e269ff2bea91a7845a4`)
 3. **srcdoc iframe** — HighRevenueFormat ads with isolated `atOptions` (horizontal banners, side banners, native banner below scan)
 4. **Brute force positioning** — Footer ad (`setInterval` every 200ms overrides ad network styles)
@@ -214,6 +255,14 @@ v2 — crowdsourced pack database, price-history graphs per SKU, regional langua
 | Main page | `adTop` | Top of page | 728×90 | Immediate |
 | Guide pages | `adGuide` | Top of guide content | 468×60 | Immediate |
 | Guide pages | `adNative` | Below guide content | Native widget | Immediate |
+| Blog posts | `data-ad-slot=banner` (key `5f67...`) | After article header | 468×60 / 320×50 | Lazy (observer) |
+| Blog posts | `data-ad-slot=box` (key `1ea1...`) | Before closing CTA | 300×250 / 250×250 | Lazy (observer) |
+| Blog index | `data-ad-slot` (key `5f67...`) | Below the guide list | 468×60 / 320×50 | Lazy (observer) |
+
+Blog ads are loaded by `assets/js/blog-ads.js`: IntersectionObserver (240px root margin),
+srcdoc iframes with width/height set, space reserved via min-height (no CLS).
+Empty ad slots collapse (`display:none` when `:empty`), so a blocked/unfilled
+slot never leaves a gap above the hero H1.
 
 ### The `atOptions` Problem & Solution
 
@@ -233,7 +282,7 @@ setInterval(function(){
     if(s.indexOf('kukivjatz') !== -1) return;
     if(s.indexOf('google') !== -1) return;
     if(s === '') return;
-    f.style.cssText = 'position:fixed!important;bottom:68px!important;...';
+    f.style.cssText = 'position:fixed!important;bottom:82px!important;...';
   });
 }, 200);
 ```
