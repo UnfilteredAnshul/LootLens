@@ -41,10 +41,12 @@ function newItem(label = '', price = '', qty = '', unit = 'g') {
 /* ---------- persistence ---------- */
 
 function save() {
+  // Item values are never persisted: fields always start empty.
+  // Only the last used view (and sequence counter) survive a reload.
   try {
     localStorage.setItem(
       STORE_KEY,
-      JSON.stringify({ items: state.items, seq: state.seq, view: state.view })
+      JSON.stringify({ seq: state.seq, view: state.view })
     );
   } catch {}
 }
@@ -61,17 +63,10 @@ function load() {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
-    if (Array.isArray(data.items)) {
-      state.items = data.items.slice(0, 8).map((it) => ({
-        id: String(it.id ?? uid()),
-        label: String(it.label ?? ''),
-        price: it.price ?? '',
-        qty: it.qty ?? '',
-        unit: normUnit(it.unit) ? it.unit : 'g',
-      }));
-      state.seq = Number(data.seq) || state.items.length;
-      ensureIds();
-    }
+    // Saved item values are deliberately ignored: fields start empty on
+    // every load. "Try a trick" is the only thing that pre-fills them.
+    state.items = [];
+    state.seq = Number(data.seq) || 0;
     if (['compare', 'scan', 'learn'].includes(data.view)) state.view = data.view;
     const urlView = new URLSearchParams(location.search).get('view');
     if (['compare', 'scan', 'learn'].includes(urlView)) state.view = urlView;
@@ -676,7 +671,9 @@ document.addEventListener('click', (e) => {
   }
 
   const clearAllBtn = e.target.closest('.clear-scan');
-  if (clearAllBtn) {
+  // #clearAllCompare also carries .clear-scan but has no data-clearall;
+  // only handle the scan-tool buttons here, compare has its own branch below.
+  if (clearAllBtn && clearAllBtn.dataset.clearall) {
     e.preventDefault();
     const tool = clearAllBtn.dataset.clearall;
     if (tool) {
