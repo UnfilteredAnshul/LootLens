@@ -1000,8 +1000,10 @@ function boot() {
   listEl.innerHTML = '';
   state.items.forEach((it, i) => listEl.appendChild(renderItem(it.id, i)));
 
-  // Currency flow
-  const savedCurrency = getCurrency();
+  // Currency flow: only an explicitly saved choice skips the prompt.
+  // getCurrency() has a built-in default, so it cannot answer this.
+  let savedCurrency = null;
+  try { savedCurrency = localStorage.getItem('lootlens:currency'); } catch {}
   const prompt = $('#currencyPrompt');
   const introCard = $('#introCard');
   const changeBtn = $('#changeCurrencyBtn');
@@ -1023,8 +1025,8 @@ function boot() {
     prompt.hidden = false;
     introCard.hidden = true;
     closeDropdown();
-    // Update trigger label to current selection
-    const cur = getCurrency();
+    // Update trigger label to the saved selection, if any
+    const cur = savedCurrency;
     if (cur && CURRENCY_DATA[cur]) {
       const opt = options.find(o => o.dataset.c === cur);
       triggerLabel.textContent = opt ? opt.textContent : cur;
@@ -1039,7 +1041,7 @@ function boot() {
     searchInput.value = '';
     filterOptions('');
     options.forEach(o => o.classList.remove('selected'));
-    const cur = getCurrency();
+    const cur = savedCurrency;
     if (cur) {
       const active = options.find(o => o.dataset.c === cur);
       if (active) {
@@ -1059,6 +1061,7 @@ function boot() {
     if (!code || !CURRENCY_DATA[code]) return;
     buzz();
     setCurrency(code);
+    savedCurrency = code;
     try { localStorage.setItem('lootlens:currency', code); } catch {}
     closeDropdown();
     showIntro();

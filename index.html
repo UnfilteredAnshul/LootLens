@@ -122,7 +122,7 @@ packs, expose fake discounts, decoy pricing and shrinkflation. Free, no login. W
       {
         "@type": "Question",
         "name": "What currencies does LootLens support?",
-        "acceptedAnswer": { "@type": "Answer", "text": "LootLens supports 58 currencies including USD, EUR, GBP, INR, JPY, CNY, KRW, BRL, MXN, AUD, CAD, SGD, AED, SAR, ZAR, NGN, EGP, THB, IDR, PHP, CHF, SEK, NOK, DKK, PLN, CZK, HUF, RON, TRY, RUB, and more. Select your currency when you first open the app, and all prices will be formatted automatically." }
+        "acceptedAnswer": { "@type": "Answer", "text": "LootLens supports 52 currencies including USD, EUR, GBP, INR, JPY, CNY, KRW, BRL, MXN, AUD, CAD, SGD, AED, SAR, ZAR, NGN, EGP, THB, IDR, PHP, CHF, SEK, NOK, DKK, PLN, CZK, HUF, RON, TRY, RUB, and more. Select your currency when you first open the app, and all prices will be formatted automatically." }
       }
     ]
   }
@@ -138,7 +138,7 @@ packs, expose fake discounts, decoy pricing and shrinkflation. Free, no login. W
       {
         "@type": "HowToStep",
         "name": "Select your currency",
-        "text": "Choose the currency you shop in from the currency selector. LootLens supports 58 currencies including USD, EUR, GBP, and INR.",
+        "text": "Choose the currency you shop in from the currency selector. LootLens supports 52 currencies including USD, EUR, GBP, and INR.",
         "url": "https://lootlens.antideploy.com/#currency"
       },
       {
@@ -209,7 +209,7 @@ packs, expose fake discounts, decoy pricing and shrinkflation. Free, no login. W
     #app{min-height:60vh}
     @media(min-width:900px){#app,.hero,main{max-width:640px}}
   </style>
-  <link rel="stylesheet" href="/assets/css/style.css?v=9">
+  <link rel="stylesheet" href="/assets/css/style.css?v=10">
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -337,58 +337,58 @@ packs, expose fake discounts, decoy pricing and shrinkflation. Free, no login. W
               <svg class="custom-select-search-icon"><use href="#i-search"/></svg>
             </div>
             <div class="custom-select-options" id="currencyOptions">
-              <button type="button" class="custom-select-option" data-c="USD" data-name="US Dollar" data-country="United States" data-aliases="america american us united states dollar">$ USD — US Dollar</button>
-              <button type="button" class="custom-select-option" data-c="EUR" data-name="Euro" data-country="European Union" data-aliases="europe european eu">€ EUR — Euro</button>
-              <button type="button" class="custom-select-option" data-c="GBP" data-name="British Pound" data-country="United Kingdom" data-aliases="british uk england pound sterling">£ GBP — British Pound</button>
-              <button type="button" class="custom-select-option" data-c="INR" data-name="Indian Rupee" data-country="India" data-aliases="india indian rupee rupees ruppee">₹ INR — Indian Rupee</button>
-              <button type="button" class="custom-select-option" data-c="JPY" data-name="Japanese Yen" data-country="Japan" data-aliases="japan japanese yen">¥ JPY — Japanese Yen</button>
-              <button type="button" class="custom-select-option" data-c="CNY" data-name="Chinese Yuan" data-country="China" data-aliases="china chinese yuan rmb renminbi">¥ CNY — Chinese Yuan</button>
-              <button type="button" class="custom-select-option" data-c="KRW" data-name="South Korean Won" data-country="South Korea" data-aliases="korea korean won south korea">₩ KRW — South Korean Won</button>
-              <button type="button" class="custom-select-option" data-c="BRL" data-name="Brazilian Real" data-country="Brazil" data-aliases="brazil brazilian real">R$ BRL — Brazilian Real</button>
-              <button type="button" class="custom-select-option" data-c="MXN" data-name="Mexican Peso" data-country="Mexico" data-aliases="mexico mexican peso">$ MXN — Mexican Peso</button>
-              <button type="button" class="custom-select-option" data-c="AUD" data-name="Australian Dollar" data-country="Australia" data-aliases="australia australian aussie">$ AUD — Australian Dollar</button>
-              <button type="button" class="custom-select-option" data-c="CAD" data-name="Canadian Dollar" data-country="Canada" data-aliases="canada canadian loonie">$ CAD — Canadian Dollar</button>
-              <button type="button" class="custom-select-option" data-c="SGD" data-name="Singapore Dollar" data-country="Singapore" data-aliases="singapore singaporean">$ SGD — Singapore Dollar</button>
-              <button type="button" class="custom-select-option" data-c="AED" data-name="UAE Dirham" data-country="United Arab Emirates" data-aliases="uae emirates dirham dubai">د.إ AED — UAE Dirham</button>
-              <button type="button" class="custom-select-option" data-c="SAR" data-name="Saudi Riyal" data-country="Saudi Arabia" data-aliases="saudi riyal arabia">﷼ SAR — Saudi Riyal</button>
-              <button type="button" class="custom-select-option" data-c="ZAR" data-name="South African Rand" data-country="South Africa" data-aliases="south africa african rand">R ZAR — South African Rand</button>
-              <button type="button" class="custom-select-option" data-c="NGN" data-name="Nigerian Naira" data-country="Nigeria" data-aliases="nigeria nigerian naira">₦ NGN — Nigerian Naira</button>
-              <button type="button" class="custom-select-option" data-c="EGP" data-name="Egyptian Pound" data-country="Egypt" data-aliases="egypt egyptian pound">E£ EGP — Egyptian Pound</button>
-              <button type="button" class="custom-select-option" data-c="THB" data-name="Thai Baht" data-country="Thailand" data-aliases="thailand thai baht">฿ THB — Thai Baht</button>
-              <button type="button" class="custom-select-option" data-c="IDR" data-name="Indonesian Rupiah" data-country="Indonesia" data-aliases="indonesia indonesian rupiah">Rp IDR — Indonesian Rupiah</button>
-              <button type="button" class="custom-select-option" data-c="PHP" data-name="Philippine Peso" data-country="Philippines" data-aliases="philippines philippine peso">₱ PHP — Philippine Peso</button>
-              <button type="button" class="custom-select-option" data-c="CHF" data-name="Swiss Franc" data-country="Switzerland" data-aliases="switzerland swiss franc">CHF — Swiss Franc</button>
-              <button type="button" class="custom-select-option" data-c="SEK" data-name="Swedish Krona" data-country="Sweden" data-aliases="sweden swedish krona kronor">kr SEK — Swedish Krona</button>
-              <button type="button" class="custom-select-option" data-c="NOK" data-name="Norwegian Krone" data-country="Norway" data-aliases="norway norwegian krone">kr NOK — Norwegian Krone</button>
-              <button type="button" class="custom-select-option" data-c="DKK" data-name="Danish Krone" data-country="Denmark" data-aliases="denmark danish krone">kr DKK — Danish Krone</button>
-              <button type="button" class="custom-select-option" data-c="PLN" data-name="Polish Zloty" data-country="Poland" data-aliases="poland polish zloty zlotych">zł PLN — Polish Zloty</button>
-              <button type="button" class="custom-select-option" data-c="CZK" data-name="Czech Koruna" data-country="Czech Republic" data-aliases="czech czechia koruna">Kč CZK — Czech Koruna</button>
-              <button type="button" class="custom-select-option" data-c="HUF" data-name="Hungarian Forint" data-country="Hungary" data-aliases="hungary hungarian forint">Ft HUF — Hungarian Forint</button>
-              <button type="button" class="custom-select-option" data-c="RON" data-name="Romanian Leu" data-country="Romania" data-aliases="romania romanian leu">lei RON — Romanian Leu</button>
-              <button type="button" class="custom-select-option" data-c="TRY" data-name="Turkish Lira" data-country="Turkey" data-aliases="turkey turkish lira">₺ TRY — Turkish Lira</button>
-              <button type="button" class="custom-select-option" data-c="RUB" data-name="Russian Ruble" data-country="Russia" data-aliases="russia russian ruble rouble">₽ RUB — Russian Ruble</button>
-              <button type="button" class="custom-select-option" data-c="CLP" data-name="Chilean Peso" data-country="Chile" data-aliases="chile chilean peso">$ CLP — Chilean Peso</button>
-              <button type="button" class="custom-select-option" data-c="COP" data-name="Colombian Peso" data-country="Colombia" data-aliases="colombia colombian peso">$ COP — Colombian Peso</button>
-              <button type="button" class="custom-select-option" data-c="PEN" data-name="Peruvian Sol" data-country="Peru" data-aliases="peru peruvian sol">S/ PEN — Peruvian Sol</button>
-              <button type="button" class="custom-select-option" data-c="ARS" data-name="Argentine Peso" data-country="Argentina" data-aliases="argentina argentine peso">$ ARS — Argentine Peso</button>
-              <button type="button" class="custom-select-option" data-c="UYU" data-name="Uruguayan Peso" data-country="Uruguay" data-aliases="uruguay uruguayan peso">$ UYU — Uruguayan Peso</button>
-              <button type="button" class="custom-select-option" data-c="VND" data-name="Vietnamese Dong" data-country="Vietnam" data-aliases="vietnam vietnamese dong">₫ VND — Vietnamese Dong</button>
-              <button type="button" class="custom-select-option" data-c="MYR" data-name="Malaysian Ringgit" data-country="Malaysia" data-aliases="malaysia malaysian ringgit">RM MYR — Malaysian Ringgit</button>
-              <button type="button" class="custom-select-option" data-c="TWD" data-name="New Taiwan Dollar" data-country="Taiwan" data-aliases="taiwan taiwanese ntd nt dollar">NT$ TWD — New Taiwan Dollar</button>
-              <button type="button" class="custom-select-option" data-c="HKD" data-name="Hong Kong Dollar" data-country="Hong Kong" data-aliases="hong kong hongkong">HK$ HKD — Hong Kong Dollar</button>
-              <button type="button" class="custom-select-option" data-c="NZD" data-name="New Zealand Dollar" data-country="New Zealand" data-aliases="new zealand kiwi">$ NZD — New Zealand Dollar</button>
-              <button type="button" class="custom-select-option" data-c="PKR" data-name="Pakistani Rupee" data-country="Pakistan" data-aliases="pakistan pakistani rupee rupees">₨ PKR — Pakistani Rupee</button>
-              <button type="button" class="custom-select-option" data-c="BDT" data-name="Bangladeshi Taka" data-country="Bangladesh" data-aliases="bangladesh bangladeshi taka">৳ BDT — Bangladeshi Taka</button>
-              <button type="button" class="custom-select-option" data-c="ILS" data-name="Israeli Shekel" data-country="Israel" data-aliases="israel israeli shekel shekels nis">₪ ILS — Israeli Shekel</button>
-              <button type="button" class="custom-select-option" data-c="KWD" data-name="Kuwaiti Dinar" data-country="Kuwait" data-aliases="kuwait kuwaiti dinar">د.ك KWD — Kuwaiti Dinar</button>
-              <button type="button" class="custom-select-option" data-c="QAR" data-name="Qatari Riyal" data-country="Qatar" data-aliases="qatar qatari riyal">ر.ق QAR — Qatari Riyal</button>
-              <button type="button" class="custom-select-option" data-c="OMR" data-name="Omani Rial" data-country="Oman" data-aliases="oman omani rial riyal">ر.ع. OMR — Omani Rial</button>
-              <button type="button" class="custom-select-option" data-c="BHD" data-name="Bahraini Dinar" data-country="Bahrain" data-aliases="bahrain bahraini dinar">د.ب BHD — Bahraini Dinar</button>
-              <button type="button" class="custom-select-option" data-c="JOD" data-name="Jordanian Dinar" data-country="Jordan" data-aliases="jordan jordanian dinar">د.ا JOD — Jordanian Dinar</button>
-              <button type="button" class="custom-select-option" data-c="GHS" data-name="Ghanaian Cedi" data-country="Ghana" data-aliases="ghana ghanaian cedi">GH₵ GHS — Ghanaian Cedi</button>
-              <button type="button" class="custom-select-option" data-c="KES" data-name="Kenyan Shilling" data-country="Kenya" data-aliases="kenya kenyan shilling">KSh KES — Kenyan Shilling</button>
-              <button type="button" class="custom-select-option" data-c="MAD" data-name="Moroccan Dirham" data-country="Morocco" data-aliases="morocco moroccan dirham">د.م. MAD — Moroccan Dirham</button>
-              <button type="button" class="custom-select-option" data-c="KZT" data-name="Kazakhstani Tenge" data-country="Kazakhstan" data-aliases="kazakhstan kazakh tenge">₸ KZT — Kazakhstani Tenge</button>
+              <button type="button" class="custom-select-option" data-c="USD" data-name="US Dollar" data-country="United States" data-aliases="america american us united states dollar"><span class="cur-sym" aria-hidden="true">$</span> <span class="cur-code">USD</span> <span class="cur-name">US Dollar</span></button>
+              <button type="button" class="custom-select-option" data-c="EUR" data-name="Euro" data-country="European Union" data-aliases="europe european eu"><span class="cur-sym" aria-hidden="true">€</span> <span class="cur-code">EUR</span> <span class="cur-name">Euro</span></button>
+              <button type="button" class="custom-select-option" data-c="GBP" data-name="British Pound" data-country="United Kingdom" data-aliases="british uk england pound sterling"><span class="cur-sym" aria-hidden="true">£</span> <span class="cur-code">GBP</span> <span class="cur-name">British Pound</span></button>
+              <button type="button" class="custom-select-option" data-c="INR" data-name="Indian Rupee" data-country="India" data-aliases="india indian rupee rupees ruppee"><span class="cur-sym" aria-hidden="true">₹</span> <span class="cur-code">INR</span> <span class="cur-name">Indian Rupee</span></button>
+              <button type="button" class="custom-select-option" data-c="JPY" data-name="Japanese Yen" data-country="Japan" data-aliases="japan japanese yen"><span class="cur-sym" aria-hidden="true">¥</span> <span class="cur-code">JPY</span> <span class="cur-name">Japanese Yen</span></button>
+              <button type="button" class="custom-select-option" data-c="CNY" data-name="Chinese Yuan" data-country="China" data-aliases="china chinese yuan rmb renminbi"><span class="cur-sym" aria-hidden="true">¥</span> <span class="cur-code">CNY</span> <span class="cur-name">Chinese Yuan</span></button>
+              <button type="button" class="custom-select-option" data-c="KRW" data-name="South Korean Won" data-country="South Korea" data-aliases="korea korean won south korea"><span class="cur-sym" aria-hidden="true">₩</span> <span class="cur-code">KRW</span> <span class="cur-name">South Korean Won</span></button>
+              <button type="button" class="custom-select-option" data-c="BRL" data-name="Brazilian Real" data-country="Brazil" data-aliases="brazil brazilian real"><span class="cur-sym" aria-hidden="true">R$</span> <span class="cur-code">BRL</span> <span class="cur-name">Brazilian Real</span></button>
+              <button type="button" class="custom-select-option" data-c="MXN" data-name="Mexican Peso" data-country="Mexico" data-aliases="mexico mexican peso"><span class="cur-sym" aria-hidden="true">$</span> <span class="cur-code">MXN</span> <span class="cur-name">Mexican Peso</span></button>
+              <button type="button" class="custom-select-option" data-c="AUD" data-name="Australian Dollar" data-country="Australia" data-aliases="australia australian aussie"><span class="cur-sym" aria-hidden="true">$</span> <span class="cur-code">AUD</span> <span class="cur-name">Australian Dollar</span></button>
+              <button type="button" class="custom-select-option" data-c="CAD" data-name="Canadian Dollar" data-country="Canada" data-aliases="canada canadian loonie"><span class="cur-sym" aria-hidden="true">$</span> <span class="cur-code">CAD</span> <span class="cur-name">Canadian Dollar</span></button>
+              <button type="button" class="custom-select-option" data-c="SGD" data-name="Singapore Dollar" data-country="Singapore" data-aliases="singapore singaporean"><span class="cur-sym" aria-hidden="true">$</span> <span class="cur-code">SGD</span> <span class="cur-name">Singapore Dollar</span></button>
+              <button type="button" class="custom-select-option" data-c="AED" data-name="UAE Dirham" data-country="United Arab Emirates" data-aliases="uae emirates dirham dubai"><span class="cur-sym" aria-hidden="true">د.إ</span> <span class="cur-code">AED</span> <span class="cur-name">UAE Dirham</span></button>
+              <button type="button" class="custom-select-option" data-c="SAR" data-name="Saudi Riyal" data-country="Saudi Arabia" data-aliases="saudi riyal arabia"><span class="cur-sym" aria-hidden="true">﷼</span> <span class="cur-code">SAR</span> <span class="cur-name">Saudi Riyal</span></button>
+              <button type="button" class="custom-select-option" data-c="ZAR" data-name="South African Rand" data-country="South Africa" data-aliases="south africa african rand"><span class="cur-sym" aria-hidden="true">R</span> <span class="cur-code">ZAR</span> <span class="cur-name">South African Rand</span></button>
+              <button type="button" class="custom-select-option" data-c="NGN" data-name="Nigerian Naira" data-country="Nigeria" data-aliases="nigeria nigerian naira"><span class="cur-sym" aria-hidden="true">₦</span> <span class="cur-code">NGN</span> <span class="cur-name">Nigerian Naira</span></button>
+              <button type="button" class="custom-select-option" data-c="EGP" data-name="Egyptian Pound" data-country="Egypt" data-aliases="egypt egyptian pound"><span class="cur-sym" aria-hidden="true">E£</span> <span class="cur-code">EGP</span> <span class="cur-name">Egyptian Pound</span></button>
+              <button type="button" class="custom-select-option" data-c="THB" data-name="Thai Baht" data-country="Thailand" data-aliases="thailand thai baht"><span class="cur-sym" aria-hidden="true">฿</span> <span class="cur-code">THB</span> <span class="cur-name">Thai Baht</span></button>
+              <button type="button" class="custom-select-option" data-c="IDR" data-name="Indonesian Rupiah" data-country="Indonesia" data-aliases="indonesia indonesian rupiah"><span class="cur-sym" aria-hidden="true">Rp</span> <span class="cur-code">IDR</span> <span class="cur-name">Indonesian Rupiah</span></button>
+              <button type="button" class="custom-select-option" data-c="PHP" data-name="Philippine Peso" data-country="Philippines" data-aliases="philippines philippine peso"><span class="cur-sym" aria-hidden="true">₱</span> <span class="cur-code">PHP</span> <span class="cur-name">Philippine Peso</span></button>
+              <button type="button" class="custom-select-option" data-c="CHF" data-name="Swiss Franc" data-country="Switzerland" data-aliases="switzerland swiss franc"><span class="cur-sym" aria-hidden="true">Fr</span> <span class="cur-code">CHF</span> <span class="cur-name">Swiss Franc</span></button>
+              <button type="button" class="custom-select-option" data-c="SEK" data-name="Swedish Krona" data-country="Sweden" data-aliases="sweden swedish krona kronor"><span class="cur-sym" aria-hidden="true">kr</span> <span class="cur-code">SEK</span> <span class="cur-name">Swedish Krona</span></button>
+              <button type="button" class="custom-select-option" data-c="NOK" data-name="Norwegian Krone" data-country="Norway" data-aliases="norway norwegian krone"><span class="cur-sym" aria-hidden="true">kr</span> <span class="cur-code">NOK</span> <span class="cur-name">Norwegian Krone</span></button>
+              <button type="button" class="custom-select-option" data-c="DKK" data-name="Danish Krone" data-country="Denmark" data-aliases="denmark danish krone"><span class="cur-sym" aria-hidden="true">kr</span> <span class="cur-code">DKK</span> <span class="cur-name">Danish Krone</span></button>
+              <button type="button" class="custom-select-option" data-c="PLN" data-name="Polish Zloty" data-country="Poland" data-aliases="poland polish zloty zlotych"><span class="cur-sym" aria-hidden="true">zł</span> <span class="cur-code">PLN</span> <span class="cur-name">Polish Zloty</span></button>
+              <button type="button" class="custom-select-option" data-c="CZK" data-name="Czech Koruna" data-country="Czech Republic" data-aliases="czech czechia koruna"><span class="cur-sym" aria-hidden="true">Kč</span> <span class="cur-code">CZK</span> <span class="cur-name">Czech Koruna</span></button>
+              <button type="button" class="custom-select-option" data-c="HUF" data-name="Hungarian Forint" data-country="Hungary" data-aliases="hungary hungarian forint"><span class="cur-sym" aria-hidden="true">Ft</span> <span class="cur-code">HUF</span> <span class="cur-name">Hungarian Forint</span></button>
+              <button type="button" class="custom-select-option" data-c="RON" data-name="Romanian Leu" data-country="Romania" data-aliases="romania romanian leu"><span class="cur-sym" aria-hidden="true">lei</span> <span class="cur-code">RON</span> <span class="cur-name">Romanian Leu</span></button>
+              <button type="button" class="custom-select-option" data-c="TRY" data-name="Turkish Lira" data-country="Turkey" data-aliases="turkey turkish lira"><span class="cur-sym" aria-hidden="true">₺</span> <span class="cur-code">TRY</span> <span class="cur-name">Turkish Lira</span></button>
+              <button type="button" class="custom-select-option" data-c="RUB" data-name="Russian Ruble" data-country="Russia" data-aliases="russia russian ruble rouble"><span class="cur-sym" aria-hidden="true">₽</span> <span class="cur-code">RUB</span> <span class="cur-name">Russian Ruble</span></button>
+              <button type="button" class="custom-select-option" data-c="CLP" data-name="Chilean Peso" data-country="Chile" data-aliases="chile chilean peso"><span class="cur-sym" aria-hidden="true">$</span> <span class="cur-code">CLP</span> <span class="cur-name">Chilean Peso</span></button>
+              <button type="button" class="custom-select-option" data-c="COP" data-name="Colombian Peso" data-country="Colombia" data-aliases="colombia colombian peso"><span class="cur-sym" aria-hidden="true">$</span> <span class="cur-code">COP</span> <span class="cur-name">Colombian Peso</span></button>
+              <button type="button" class="custom-select-option" data-c="PEN" data-name="Peruvian Sol" data-country="Peru" data-aliases="peru peruvian sol"><span class="cur-sym" aria-hidden="true">S/</span> <span class="cur-code">PEN</span> <span class="cur-name">Peruvian Sol</span></button>
+              <button type="button" class="custom-select-option" data-c="ARS" data-name="Argentine Peso" data-country="Argentina" data-aliases="argentina argentine peso"><span class="cur-sym" aria-hidden="true">$</span> <span class="cur-code">ARS</span> <span class="cur-name">Argentine Peso</span></button>
+              <button type="button" class="custom-select-option" data-c="UYU" data-name="Uruguayan Peso" data-country="Uruguay" data-aliases="uruguay uruguayan peso"><span class="cur-sym" aria-hidden="true">$</span> <span class="cur-code">UYU</span> <span class="cur-name">Uruguayan Peso</span></button>
+              <button type="button" class="custom-select-option" data-c="VND" data-name="Vietnamese Dong" data-country="Vietnam" data-aliases="vietnam vietnamese dong"><span class="cur-sym" aria-hidden="true">₫</span> <span class="cur-code">VND</span> <span class="cur-name">Vietnamese Dong</span></button>
+              <button type="button" class="custom-select-option" data-c="MYR" data-name="Malaysian Ringgit" data-country="Malaysia" data-aliases="malaysia malaysian ringgit"><span class="cur-sym" aria-hidden="true">RM</span> <span class="cur-code">MYR</span> <span class="cur-name">Malaysian Ringgit</span></button>
+              <button type="button" class="custom-select-option" data-c="TWD" data-name="New Taiwan Dollar" data-country="Taiwan" data-aliases="taiwan taiwanese ntd nt dollar"><span class="cur-sym" aria-hidden="true">NT$</span> <span class="cur-code">TWD</span> <span class="cur-name">New Taiwan Dollar</span></button>
+              <button type="button" class="custom-select-option" data-c="HKD" data-name="Hong Kong Dollar" data-country="Hong Kong" data-aliases="hong kong hongkong"><span class="cur-sym" aria-hidden="true">HK$</span> <span class="cur-code">HKD</span> <span class="cur-name">Hong Kong Dollar</span></button>
+              <button type="button" class="custom-select-option" data-c="NZD" data-name="New Zealand Dollar" data-country="New Zealand" data-aliases="new zealand kiwi"><span class="cur-sym" aria-hidden="true">$</span> <span class="cur-code">NZD</span> <span class="cur-name">New Zealand Dollar</span></button>
+              <button type="button" class="custom-select-option" data-c="PKR" data-name="Pakistani Rupee" data-country="Pakistan" data-aliases="pakistan pakistani rupee rupees"><span class="cur-sym" aria-hidden="true">₨</span> <span class="cur-code">PKR</span> <span class="cur-name">Pakistani Rupee</span></button>
+              <button type="button" class="custom-select-option" data-c="BDT" data-name="Bangladeshi Taka" data-country="Bangladesh" data-aliases="bangladesh bangladeshi taka"><span class="cur-sym" aria-hidden="true">৳</span> <span class="cur-code">BDT</span> <span class="cur-name">Bangladeshi Taka</span></button>
+              <button type="button" class="custom-select-option" data-c="ILS" data-name="Israeli Shekel" data-country="Israel" data-aliases="israel israeli shekel shekels nis"><span class="cur-sym" aria-hidden="true">₪</span> <span class="cur-code">ILS</span> <span class="cur-name">Israeli Shekel</span></button>
+              <button type="button" class="custom-select-option" data-c="KWD" data-name="Kuwaiti Dinar" data-country="Kuwait" data-aliases="kuwait kuwaiti dinar"><span class="cur-sym" aria-hidden="true">د.ك</span> <span class="cur-code">KWD</span> <span class="cur-name">Kuwaiti Dinar</span></button>
+              <button type="button" class="custom-select-option" data-c="QAR" data-name="Qatari Riyal" data-country="Qatar" data-aliases="qatar qatari riyal"><span class="cur-sym" aria-hidden="true">ر.ق</span> <span class="cur-code">QAR</span> <span class="cur-name">Qatari Riyal</span></button>
+              <button type="button" class="custom-select-option" data-c="OMR" data-name="Omani Rial" data-country="Oman" data-aliases="oman omani rial riyal"><span class="cur-sym" aria-hidden="true">ر.ع.</span> <span class="cur-code">OMR</span> <span class="cur-name">Omani Rial</span></button>
+              <button type="button" class="custom-select-option" data-c="BHD" data-name="Bahraini Dinar" data-country="Bahrain" data-aliases="bahrain bahraini dinar"><span class="cur-sym" aria-hidden="true">د.ب</span> <span class="cur-code">BHD</span> <span class="cur-name">Bahraini Dinar</span></button>
+              <button type="button" class="custom-select-option" data-c="JOD" data-name="Jordanian Dinar" data-country="Jordan" data-aliases="jordan jordanian dinar"><span class="cur-sym" aria-hidden="true">د.ا</span> <span class="cur-code">JOD</span> <span class="cur-name">Jordanian Dinar</span></button>
+              <button type="button" class="custom-select-option" data-c="GHS" data-name="Ghanaian Cedi" data-country="Ghana" data-aliases="ghana ghanaian cedi"><span class="cur-sym" aria-hidden="true">GH₵</span> <span class="cur-code">GHS</span> <span class="cur-name">Ghanaian Cedi</span></button>
+              <button type="button" class="custom-select-option" data-c="KES" data-name="Kenyan Shilling" data-country="Kenya" data-aliases="kenya kenyan shilling"><span class="cur-sym" aria-hidden="true">KSh</span> <span class="cur-code">KES</span> <span class="cur-name">Kenyan Shilling</span></button>
+              <button type="button" class="custom-select-option" data-c="MAD" data-name="Moroccan Dirham" data-country="Morocco" data-aliases="morocco moroccan dirham"><span class="cur-sym" aria-hidden="true">د.م.</span> <span class="cur-code">MAD</span> <span class="cur-name">Moroccan Dirham</span></button>
+              <button type="button" class="custom-select-option" data-c="KZT" data-name="Kazakhstani Tenge" data-country="Kazakhstan" data-aliases="kazakhstan kazakh tenge"><span class="cur-sym" aria-hidden="true">₸</span> <span class="cur-code">KZT</span> <span class="cur-name">Kazakhstani Tenge</span></button>
             </div>
           </div>
         </div>
@@ -790,7 +790,7 @@ packs, expose fake discounts, decoy pricing and shrinkflation. Free, no login. W
       <p>LootLens is a free online grocery price comparison tool that calculates the price per unit (per gram, per ml, or per piece) for different pack sizes. It helps shoppers find the best value and detect marketing tricks like decoy pricing, fake discounts, shrinkflation, and bundle traps.</p>
       <h3>How to use LootLens</h3>
       <ol>
-        <li><strong>Select your currency</strong> — Choose from 58 currencies including USD, EUR, GBP, INR, JPY, and more.</li>
+        <li><strong>Select your currency</strong> — Choose from 52 currencies including USD, EUR, GBP, INR, JPY, and more.</li>
         <li><strong>Add packs to compare</strong> — Enter the price, quantity, and unit for 2-8 packs of the same product.</li>
         <li><strong>View ranked results</strong> — LootLens calculates price per unit and ranks packs from best to worst value.</li>
         <li><strong>Check for tricks</strong> — Use the Scan tools to verify discount claims, decode "extra free" offers, detect shrinkflation, and check bundle deals.</li>
@@ -817,22 +817,32 @@ packs, expose fake discounts, decoy pricing and shrinkflation. Free, no login. W
   </noscript>
 
   <footer>
-    <div class="footer-links">
-      <a href="/guide-claim-check.html">Claim Check Guide</a>
-      <a href="/guide-extra-free.html">Extra Free Guide</a>
-      <a href="/guide-shrinkflation.html">Shrinkflation Guide</a>
-      <a href="/guide-bundle-trap.html">Bundle Trap Guide</a>
+    <div class="footer-inner">
+      <p class="footer-brand">Loot<b>Lens</b></p>
+      <p class="footer-note">LootLens compares unit prices and flags common retail tricks. All data stays on your device. This site displays advertisements to stay free. Prices shown are examples you enter, always verify on the shelf.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="footer-group">
+          <h3>Tools</h3>
+          <a href="/?view=compare">Compare packs</a>
+          <a href="/?view=scan">Scan a product</a>
+          <a href="/?view=learn">Retail tricks</a>
+        </div>
+        <div class="footer-group">
+          <h3>Guides</h3>
+          <a href="/blog/">Save money blog</a>
+          <a href="/guide-claim-check.html">Claim Check Guide</a>
+          <a href="/guide-extra-free.html">Extra Free Guide</a>
+          <a href="/guide-shrinkflation.html">Shrinkflation Guide</a>
+          <a href="/guide-bundle-trap.html">Bundle Trap Guide</a>
+        </div>
+        <div class="footer-group">
+          <h3>Legal</h3>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Service</a>
+        </div>
+      </nav>
+      <p class="footer-copy">&copy; 2026 LootLens. Made for smart shoppers.</p>
     </div>
-    <div class="footer-links">
-      <a href="/blog/">Save Money Blog</a>
-    </div>
-    <p>LootLens compares unit prices and flags common retail tricks. All data stays on your
-       device. This site displays advertisements to stay free. Prices shown are examples you
-       enter — always verify on the shelf.</p>
-    <div class="footer-links">
-      <a href="/privacy.html">Privacy Policy</a>
-    </div>
-    <p class="footer-copy">&copy; 2026 LootLens · Made for smart shoppers</p>
   </footer>
 
   <!-- Side banners for PC/tablet -->
@@ -860,7 +870,7 @@ packs, expose fake discounts, decoy pricing and shrinkflation. Free, no login. W
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/app.js?v=6"></script>
+  <script type="module" src="/assets/js/app.js?v=7"></script>
 
   <!-- Adblocker detection + ad loading -->
   <script>
