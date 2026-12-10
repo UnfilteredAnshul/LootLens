@@ -73,6 +73,8 @@ function load() {
       ensureIds();
     }
     if (['compare', 'scan', 'learn'].includes(data.view)) state.view = data.view;
+    const urlView = new URLSearchParams(location.search).get('view');
+    if (['compare', 'scan', 'learn'].includes(urlView)) state.view = urlView;
   } catch {}
 }
 
@@ -572,7 +574,7 @@ function setView(view, { animate = true } = {}) {
   save();
 }
 
-$$('.nav-btn').forEach((btn) =>
+$$('button.nav-btn').forEach((btn) =>
   btn.addEventListener('click', () => {
     buzz(6);
     setView(btn.dataset.view);
@@ -1098,10 +1100,19 @@ function boot() {
   const onboardingGuide = $('#onboardingGuide');
   const onboardingDismiss = $('#onboardingDismiss');
   if (!localStorage.getItem(onboardingKey) && onboardingOverlay) {
-    // Show after a short delay so currency prompt isn't fighting it
-    setTimeout(() => {
-      onboardingOverlay.classList.add('show');
-    }, 800);
+    // Show after a short delay, and only once the privacy sheet is accepted,
+    // so two modals never stack and block the nav.
+    const started = Date.now();
+    const timer = setInterval(() => {
+      let privacyOk = false;
+      try { privacyOk = localStorage.getItem('lootlens_privacy_accepted') === '1'; } catch {}
+      if (privacyOk) {
+        clearInterval(timer);
+        onboardingOverlay.classList.add('show');
+      } else if (Date.now() - started > 60000) {
+        clearInterval(timer);
+      }
+    }, 400);
   }
   function hideOnboarding() {
     if (onboardingOverlay) onboardingOverlay.classList.remove('show');
