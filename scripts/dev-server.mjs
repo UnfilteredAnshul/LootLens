@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,9 +20,31 @@ const MIME = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
+function redirect(res, location) {
+  res.writeHead(301, { Location: location, 'Cache-Control': 'no-store' });
+  res.end();
+}
+
 const server = createServer(async (req, res) => {
   try {
-    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const url = new URL(req.url, 'http://x');
+    let path = decodeURIComponent(url.pathname);
+
+    // Canonical redirects: one URL per page, no duplicate entry points.
+    if (path.endsWith('/index.html') && path !== '/index.html') {
+      return redirect(res, path.slice(0, -'index.html'.length) + url.search);
+    }
+    if (path === '/index.html') {
+      return redirect(res, '/' + url.search);
+    }
+    if (!path.endsWith('/') && !extname(path)) {
+      const asDir = join(ROOT, path);
+      const st = await stat(asDir).catch(() => null);
+      if (st?.isDirectory()) {
+        return redirect(res, path + '/' + url.search);
+      }
+    }
+
     if (path.endsWith('/')) path += 'index.html';
     const safe = normalize(join(ROOT, path));
     if (!safe.startsWith(ROOT)) throw new Error('traversal');
@@ -33,8 +55,14 @@ const server = createServer(async (req, res) => {
     });
     res.end(body);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain' });
-    res.end('Not found');
+    try {
+      const body = await readFile(join(ROOT, '404.html'));
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(body);
+    } catch {
+      res.writeHead(404, { 'Content-Type': 'text/plain' });
+      res.end('Not found');
+    }
   }
 });
 

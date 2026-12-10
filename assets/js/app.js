@@ -59,6 +59,9 @@ function load() {
     const savedCurrency = localStorage.getItem('lootlens:currency');
     if (savedCurrency) setCurrency(savedCurrency);
   } catch {}
+  // URL view (?view=scan or #scan) wins over stored state, even on first visit
+  const urlView = new URLSearchParams(location.search).get('view') || location.hash.slice(1);
+  if (['compare', 'scan', 'learn'].includes(urlView)) state.view = urlView;
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return;
@@ -67,9 +70,9 @@ function load() {
     // every load. "Try a trick" is the only thing that pre-fills them.
     state.items = [];
     state.seq = Number(data.seq) || 0;
-    if (['compare', 'scan', 'learn'].includes(data.view)) state.view = data.view;
-    const urlView = new URLSearchParams(location.search).get('view');
-    if (['compare', 'scan', 'learn'].includes(urlView)) state.view = urlView;
+    if (['compare', 'scan', 'learn'].includes(data.view) && !['compare', 'scan', 'learn'].includes(urlView)) {
+      state.view = data.view;
+    }
   } catch {}
 }
 
