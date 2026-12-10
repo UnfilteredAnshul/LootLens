@@ -1092,6 +1092,27 @@ function boot() {
     showPrompt();
   }
 
+  // New here? onboarding — show once per user
+  const onboardingKey = 'lootlens:onboarding_seen';
+  const onboardingOverlay = $('#onboardingOverlay');
+  const onboardingGuide = $('#onboardingGuide');
+  const onboardingDismiss = $('#onboardingDismiss');
+  if (!localStorage.getItem(onboardingKey) && onboardingOverlay) {
+    // Show after a short delay so currency prompt isn't fighting it
+    setTimeout(() => {
+      onboardingOverlay.classList.add('show');
+    }, 800);
+  }
+  function hideOnboarding() {
+    if (onboardingOverlay) onboardingOverlay.classList.remove('show');
+    try { localStorage.setItem(onboardingKey, '1'); } catch {}
+  }
+  if (onboardingGuide) onboardingGuide.addEventListener('click', () => {
+    hideOnboarding();
+    location.href = '/guide-claim-check.html';
+  });
+  if (onboardingDismiss) onboardingDismiss.addEventListener('click', hideOnboarding);
+
   // Trigger click
   if (trigger) {
     trigger.addEventListener('click', (e) => {

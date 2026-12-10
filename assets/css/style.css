@@ -1624,6 +1624,70 @@ footer { padding-bottom: calc(var(--nav-h) + 30px); }
   border-color: rgba(255,255,255,0.15);
 }
 
+/* ---------- new here onboarding ---------- */
+.onboarding-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.7);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.onboarding-overlay.show {
+  display: flex;
+  opacity: 1;
+}
+.onboarding-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 24px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+.onboarding-card h2 {
+  font-size: 20px;
+  margin: 0 0 10px;
+  color: var(--text);
+}
+.onboarding-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+.onboarding-card .btn-group {
+  display: flex;
+  gap: 10px;
+}
+.onboarding-card .btn-group button {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.onboarding-card .btn-dismiss {
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+  border: 1px solid var(--border) !important;
+}
+.onboarding-card .btn-dismiss:hover { background: rgba(255,255,255,0.1); }
+.onboarding-card .btn-support {
+  background: var(--accent);
+  color: #000;
+}
+.onboarding-card .btn-support:hover { background: var(--amber); }
+
 /* ---------- live ad slots ---------- */
 .ad-slot {
   margin: 12px 0;
