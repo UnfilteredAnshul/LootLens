@@ -960,7 +960,7 @@ code {
   margin: 0 auto;
   border: none;
 }
-.ad-slot-top { margin: 0 0 var(--space-4) 0; }
+.ad-slot-top { margin: 0 0 var(--space-4) 0; border: none; background: transparent; padding: 0; }
 /* Empty slots (ads blocked, not yet consented, or no fill) take no space */
 .ad-slot:empty { display: none; }
 

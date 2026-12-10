@@ -972,9 +972,24 @@ packs, expose fake discounts, decoy pricing and shrinkflation. Free, no login. W
           return f;
         }
 
-        // 1. Top — profitableratecpm link ad
+        // 1. Top — leaderboard above the H1. Loaded srcdoc-isolated like the
+        // other slots: the old direct kukivjatz iframe framed the advertiser
+        // site (xm.com), which browsers refuse due to its X-Frame-Options.
         var top = document.getElementById('adTop');
-        if(top) top.appendChild(makeIframe('https://www.profitableratecpmnetwork.com/kukivjatz?key=81dcb0dc1205c8fc45fcf379623078bd', isDesktop?728:320, isDesktop?90:50));
+        if(top){
+          var tw = isDesktop ? 728 : 320;
+          var th = isDesktop ? 90 : 50;
+          var topHtml = '<!DOCTYPE html><html><head><style>body{margin:0;padding:0;overflow:hidden;background:transparent;}</style></head><body><script>window.atOptions={"key":"5f67c3aa64213386f04a397f9f6a38aa","format":"iframe","height":'+th+',"width":'+tw+',"params":{}};</'+'script><script src="https://www.highrevenueformat.com/5f67c3aa64213386f04a397f9f6a38aa/invoke.js"></'+'script></body></html>';
+          var tf = document.createElement('iframe');
+          tf.srcdoc = topHtml;
+          tf.width = tw; tf.height = th;
+          tf.style.cssText = 'width:'+tw+'px;height:'+th+'px;border:none;max-width:100%;display:block;margin:0 auto;';
+          tf.setAttribute('scrolling','no');
+          tf.setAttribute('frameborder','0');
+          tf.setAttribute('loading','lazy');
+          tf.setAttribute('title','Advertisement');
+          top.appendChild(tf);
+        }
 
         // Load a highrevenueformat ad into a container by key
         function loadAd(containerId, key, w, h){
