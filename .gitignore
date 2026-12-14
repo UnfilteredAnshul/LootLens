@@ -1,3 +1,6 @@
 .opencode/
 node_modules/
 _deploy.tar.gz
+
+.vercel
+.env*

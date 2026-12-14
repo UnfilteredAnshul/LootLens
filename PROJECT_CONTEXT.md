@@ -6,7 +6,7 @@ A mobile-first PWA that busts retail marketing gimmicks (decoy pricing, shrinkfl
 fake discounts, combo traps, flat-multiplier packs) and tells shoppers — in seconds — which
 pack actually gives them the best price per unit. Zero-dependency vanilla JS, no build step.
 Global audience with multi-currency support (52 currencies with searchable dropdown).
-Live on Vercel (project `lootlens`, lootlens.vercel.app) — a tool home page (multi-pack compare by
+Live on Vercel (project `lootlens`, https://lootlens-two.vercel.app) — a tool home page (multi-pack compare by
 default) plus an SEO blog of short money-saving guides that funnel readers to the tool.
 
 ---
@@ -190,12 +190,20 @@ isCharmEnding(price)
 ## 8. Dev Server & Deployment
 
 - **Dev server:** `npm run dev` — user runs from VS Code, never from agent.
-- **Deployment (current):** Vercel, git-linked to `UnfilteredAnshul/LootLens` — pushes to
-  `master` auto-deploy. Project `lootlens` in team `anshul-rajpals-projects`
-  (created/managed via the Vercel MCP). Static serving only (no build command);
-  `vercel.json` carries the canonical 301s (`/index.html`→`/`, `/blog/index.html`→`/blog/`,
-  `/blog`→`/blog/`). Canonical/OG/schema URLs in pages still reference the old
-  `lootlens.antideploy.com` host — SEO host migration intentionally left to the owner.
+- **Deployment (current):** Vercel project `lootlens` in team `anshul-rajpals-projects`
+  (created via Vercel MCP + CLI). Live production URL: `https://lootlens-two.vercel.app`
+  (bare `lootlens.vercel.app` was already taken by someone else). GitHub auto-deploy is
+  NOT connected yet — Vercel's GitHub app can't see `UnfilteredAnshul/LootLens`
+  (`repo_not_found` via MCP and CLI), so deploys are manual from the repo folder:
+  `npx vercel build --yes --environment production` then `npx vercel deploy --prebuilt --prod`
+  (or plain `npx vercel deploy --prod` for a remote build). Static serving only.
+  CRITICAL setting: project `outputDirectory` must be `"."` — with `null` the static
+  builder only serves `public/` (duplicate favicons) and every page 404s.
+  `vercel.json` carries the canonical redirects (`/index.html`→`/`,
+  `/blog/index.html`→`/blog/`, `/blog`→`/blog/`, served as 308).
+  Canonical/OG/schema URLs in pages still reference the old `lootlens.antideploy.com`
+  host — SEO host migration intentionally left to the owner (search engines must be
+  re-verified for the new host).
 - **Previous host:** Antideploy (stopped, Dec 2026). Was live at
   `https://lootlens.antideploy.com`, app `a80f2a5a-d5d2-48d2-9ac8-799446bb56df`,
   deployed via direct API tarball POSTs (token in `~/.antideploy/config.json`, never print/commit).
